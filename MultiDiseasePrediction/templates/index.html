@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HealthRisk AI - Intelligent Health Assessment</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Global HealthRisk AI Theme -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Home Page Styles -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #f5f8ff,
+                #edf1fb
+            );
+            color: #172033;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f46e5
+            );
+            padding: 14px 0;
+            box-shadow: 0 4px 16px rgba(48, 68, 180, 0.15);
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-btn {
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 85px 0 70px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #64748b;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            padding: 13px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .hero-btn-primary {
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f46e5
+            );
+            border: none;
+            color: white;
+        }
+
+        .hero-btn-primary:hover {
+            color: white;
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        .hero-btn-outline {
+            border: 2px solid #2563eb;
+            color: #2563eb;
+            background: white;
+        }
+
+        .hero-btn-outline:hover {
+            background: #eff6ff;
+            color: #3730a3;
+        }
+
+        /* Health Visual */
+        .health-visual {
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .health-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg,
+                #dbeafe,
+                #e0e7ff
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.15);
+            position: relative;
+        }
+
+        .health-icon {
+            font-size: 110px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+            font-weight: 600;
+        }
+
+        .card-one {
+            top: 30px;
+            right: 10px;
+        }
+
+        .card-two {
+            bottom: 40px;
+            left: 0;
+        }
+
+        .card-three {
+            bottom: 5px;
+            right: 20px;
+        }
+
+        /* Features */
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-weight: 750;
+        }
+
+        .section-title p {
+            color: #64748b;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e3e9f3;
+            border-radius: 18px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 8px 25px rgba(35, 55, 100, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(35, 55, 100, 0.12);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .feature-card h5 {
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Disease Section */
+        .disease-section {
+            padding: 80px 0;
+        }
+
+        .disease-card {
+            background: white;
+            border: 1px solid #e3e9f3;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 8px 25px rgba(35, 55, 100, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .disease-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(35, 55, 100, 0.12);
+        }
+
+        .disease-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .disease-card h4 {
+            font-weight: 700;
+        }
+
+        .disease-card p {
+            color: #64748b;
+        }
+
+        /* How It Works */
+        .workflow-section {
+            padding: 70px 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f46e5
+            );
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .step h5 {
+            font-weight: 700;
+        }
+
+        .step p {
+            color: #64748b;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
+            border-radius: 15px;
+            padding: 22px;
+            margin: 40px 0;
+            color: #075985;
+        }
+
+        /* Footer */
+        footer {
+            background: #172033;
+            color: white;
+            padding: 25px 0;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .health-visual {
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 55px 0;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .health-circle {
+                width: 240px;
+                height: 240px;
+            }
+
+            .health-icon {
+                font-size: 85px;
+            }
+
+            .floating-card {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .hero-btn {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-custom">
+
+    <div class="container">
+
+
+        <a href="/" class="brand">
+
+            🩺 HealthRisk AI
+
+        </a>
+
+
+        <div class="d-flex gap-2">
+
+            <a
+                href="{{ url_for('login') }}"
+                class="btn btn-light nav-btn">
+
+                Login
+
+            </a>
+
+
+            <a
+                href="{{ url_for('register') }}"
+                class="btn btn-outline-light nav-btn">
+
+                Register
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+
+            <!-- LEFT -->
+
+            <div class="col-lg-7">
+
+
+                <span class="hero-badge">
+
+                    🤖 AI-Powered Health Assessment
+
+                </span>
+
+
+                <h1>
+
+                    Intelligent Health Risk Assessment
+                    <span>Made Simple.</span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    HealthRisk AI is an intelligent health
+                    assessment system that combines
+                    preliminary risk screening with
+                    machine learning models to assess
+                    diabetes, cardiovascular disease,
+                    and chronic kidney disease.
+
+                </p>
+
+
+                <div>
+
+                    <a
+                        href="{{ url_for('register') }}"
+                        class="btn hero-btn hero-btn-primary">
+
+                        Get Started
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('login') }}"
+                        class="btn hero-btn hero-btn-outline">
+
+                        Patient Login
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RIGHT -->
+
+            <div class="col-lg-5">
+
+                <div class="health-visual">
+
+
+                    <div class="health-circle">
+
+
+                        <div class="health-icon">
+
+                            🧑‍⚕️
+
+                        </div>
+
+
+                        <div class="floating-card card-one">
+
+                            🩸 Diabetes
+
+                        </div>
+
+
+                        <div class="floating-card card-two">
+
+                            ❤️ Heart
+
+                        </div>
+
+
+                        <div class="floating-card card-three">
+
+                            🫘 CKD
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="container py-5">
+
+
+    <div class="section-title">
+
+        <h2>
+
+            Intelligent Health Assessment
+
+        </h2>
+
+
+        <p>
+
+            A structured approach to preliminary
+            health-risk assessment.
+
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+
+        <!-- Feature 1 -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+
+                <div class="feature-icon">
+
+                    <i class="bi bi-clipboard2-pulse"></i>
+
+                </div>
+
+
+                <h5>
+
+                    Preliminary Screening
+
+                </h5>
+
+
+                <p>
+
+                    Common health information is used
+                    for preliminary risk-factor screening
+                    before disease-specific assessment.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Feature 2 -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+
+                <div class="feature-icon">
+
+                    <i class="bi bi-cpu"></i>
+
+                </div>
+
+
+                <h5>
+
+                    Machine Learning
+
+                </h5>
+
+
+                <p>
+
+                    Disease-specific machine learning
+                    models analyze relevant health
+                    measurements to generate an
+                    assessment result.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Feature 3 -->
+
+        <div class="col-md-4">
+
+            <div class="feature-card">
+
+
+                <div class="feature-icon">
+
+                    <i class="bi bi-clock-history"></i>
+
+                </div>
+
+
+                <h5>
+
+                    Assessment History
+
+                </h5>
+
+
+                <p>
+
+                    Patient assessment results can be
+                    stored securely and reviewed through
+                    the application's history section.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     DISEASES
+===================================================== -->
+
+<section class="disease-section">
+
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <h2>
+
+                Conditions Covered
+
+            </h2>
+
+
+            <p>
+
+                Disease-specific machine learning
+                assessments.
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- Diabetes -->
+
+            <div class="col-md-4">
+
+                <div class="disease-card">
+
+
+                    <div class="disease-icon">
+
+                        🩸
+
+                    </div>
+
+
+                    <h4>
+
+                        Diabetes
+
+                    </h4>
+
+
+                    <p>
+
+                        Assessment using health,
+                        lifestyle, glucose and
+                        HbA1c-related information.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Heart -->
+
+            <div class="col-md-4">
+
+                <div class="disease-card">
+
+
+                    <div class="disease-icon">
+
+                        ❤️
+
+                    </div>
+
+
+                    <h4>
+
+                        Cardiovascular Disease
+
+                    </h4>
+
+
+                    <p>
+
+                        Assessment using cardiovascular,
+                        blood-pressure and lifestyle
+                        related factors.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CKD -->
+
+            <div class="col-md-4">
+
+                <div class="disease-card">
+
+
+                    <div class="disease-icon">
+
+                        🫘
+
+                    </div>
+
+
+                    <h4>
+
+                        Chronic Kidney Disease
+
+                    </h4>
+
+
+                    <p>
+
+                        Assessment using relevant
+                        kidney-health and clinical
+                        measurements.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WORKFLOW
+===================================================== -->
+
+<section class="workflow-section">
+
+    <div class="container">
+
+
+        <div class="section-title">
+
+            <h2>
+
+                How It Works
+
+            </h2>
+
+
+            <p>
+
+                Simple steps from patient input
+                to assessment result.
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-3">
+
+                <div class="step">
+
+                    <div class="step-number">
+                        1
+                    </div>
+
+                    <h5>
+                        Register
+                    </h5>
+
+                    <p>
+                        Create your patient account.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="step">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <h5>
+                        Health Information
+                    </h5>
+
+                    <p>
+                        Enter your general health
+                        information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="step">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <h5>
+                        ML Assessment
+                    </h5>
+
+                    <p>
+                        Complete the relevant
+                        disease-specific assessment.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="step">
+
+                    <div class="step-number">
+                        4
+                    </div>
+
+                    <h5>
+                        Result
+                    </h5>
+
+                    <p>
+                        View your preliminary
+                        assessment result.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     DISCLAIMER
+===================================================== -->
+
+<div class="container">
+
+    <div class="disclaimer">
+
+
+        <strong>
+
+            <i class="bi bi-info-circle"></i>
+            Important:
+
+        </strong>
+
+
+        This system provides preliminary health-risk
+        assessment based on the information provided.
+        It is intended as a decision-support and
+        screening prototype and does not replace
+        professional medical diagnosis or consultation.
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container text-center">
+
+        <p>
+
+            © 2026 HealthRisk AI |
+            AI-Powered Intelligent Health Risk Assessment
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>

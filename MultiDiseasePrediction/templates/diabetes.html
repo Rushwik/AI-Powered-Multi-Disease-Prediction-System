@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Diabetes Assessment - HealthRisk AI</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Global HealthRisk AI Theme -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Diabetes Assessment Page Styles -->
+    <style>
+        body {
+            background: linear-gradient(
+                135deg,
+                #f5f8ff 0%,
+                #edf1fb 100%
+            );
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #202b40;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f46e5
+            );
+            box-shadow: 0 4px 16px rgba(48, 68, 180, 0.15);
+        }
+
+        .assessment-card {
+            max-width: 950px;
+            margin: 40px auto;
+            background: #ffffff;
+            border: 1px solid #e3e9f3;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(35, 55, 100, 0.08);
+        }
+
+        .section-title {
+            color: #3563e9;
+            font-weight: 650;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #35415a;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid #d7dfed;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #3563e9;
+            box-shadow: 0 0 0 0.15rem rgba(53, 99, 233, 0.15);
+        }
+
+        .submit-btn {
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f46e5
+            );
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            transition: transform 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(53, 76, 210, 0.2);
+        }
+
+        .info-box {
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .assessment-card {
+                margin: 20px auto;
+                border-radius: 14px;
+            }
+        }
+    </style>
+</head>
+
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- NAVBAR -->
+<!-- ========================= -->
+
+<nav class="navbar navbar-dark">
+
+    <div class="container">
+
+        <span class="navbar-brand fw-bold">
+            🩺 HealthRisk AI
+        </span>
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="btn btn-light btn-sm">
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ========================= -->
+<!-- MAIN -->
+<!-- ========================= -->
+
+<div class="container">
+
+    <div class="card shadow assessment-card">
+
+        <div class="card-body p-4 p-md-5">
+
+
+            <h2 class="text-center fw-bold">
+
+                🩸 Diabetes Risk Assessment
+
+            </h2>
+
+
+            <p class="text-center text-muted">
+
+                Please provide the required health
+                measurements for the assessment.
+
+            </p>
+
+
+            <div class="alert alert-info info-box mt-4">
+
+                <strong>Note:</strong>
+
+                This assessment provides a machine-learning
+                based risk prediction using the information
+                provided. It is not a medical diagnosis.
+
+            </div>
+
+
+
+            <!-- ========================= -->
+            <!-- FORM -->
+            <!-- ========================= -->
+
+            <form
+                method="POST"
+                action="{{ url_for('diabetes') }}">
+
+
+
+                <!-- ========================= -->
+                <!-- BASIC INFORMATION -->
+                <!-- ========================= -->
+
+                <h5 class="section-title">
+
+                    1. Basic Information
+
+                </h5>
+
+
+                <div class="row">
+
+
+                    <!-- Age -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Age
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="age"
+                            class="form-control"
+                            min="1"
+                            max="120"
+                            value="{{ screening_data.age if screening_data else '' }}"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- Gender -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Gender
+
+                        </label>
+
+                        <select
+                            name="gender"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+                            <option value="Male"
+                                {% if screening_data and screening_data.gender == "Male" %}
+                                selected
+                                {% endif %}>
+                                Male
+                            </option>
+
+                            <option value="Female"
+                                {% if screening_data and screening_data.gender == "Female" %}
+                                selected
+                                {% endif %}>
+                                Female
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ========================= -->
+                <!-- BODY MEASUREMENTS -->
+                <!-- ========================= -->
+
+                <h5 class="section-title">
+
+                    2. Body Measurements
+
+                </h5>
+
+
+                <div class="row">
+
+
+                    <!-- BMI -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            BMI
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="bmi"
+                            class="form-control"
+                            step="0.01"
+                            min="10"
+                            max="70"
+                            value="{{ screening_data.bmi if screening_data else '' }}"
+                            placeholder="Example: 24.5"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- Waist-to-Hip Ratio -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Waist-to-Hip Ratio
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="waist_to_hip_ratio"
+                            class="form-control"
+                            step="0.01"
+                            min="0.3"
+                            max="2.0"
+                            placeholder="Example: 0.85"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ========================= -->
+                <!-- BLOOD PRESSURE -->
+                <!-- ========================= -->
+
+                <h5 class="section-title">
+
+                    3. Blood Pressure
+
+                </h5>
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Systolic Blood Pressure
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="systolic_bp"
+                            class="form-control"
+                            min="50"
+                            max="250"
+                            value="{{ screening_data.systolic_bp if screening_data else '' }}"
+                            placeholder="Example: 120"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ========================= -->
+                <!-- FAMILY HISTORY -->
+                <!-- ========================= -->
+
+                <h5 class="section-title">
+
+                    4. Family History
+
+                </h5>
+
+
+                <div class="row">
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Family History of Diabetes
+
+                        </label>
+
+                        <select
+                            name="family_history_diabetes"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select
+                            </option>
+
+                            <option value="1">
+                                Yes
+                            </option>
+
+                            <option value="0">
+                                No
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ========================= -->
+                <!-- LIFESTYLE -->
+                <!-- ========================= -->
+
+                <h5 class="section-title">
+
+                    5. Lifestyle
+
+                </h5>
+
+
+                <div class="row">
+
+
+                    <!-- Physical Activity -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Physical Activity
+
+                            <span class="text-muted">
+                                (minutes/week)
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="physical_activity_minutes_per_week"
+                            class="form-control"
+                            min="0"
+                            max="3000"
+                            value="{{ screening_data.physical_activity if screening_data else '' }}"
+                            placeholder="Example: 150"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- Smoking -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Smoking Status
+
+                        </label>
+
+                        <select
+                            name="smoking_status"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Smoking Status
+                            </option>
+
+                            <option value="Never">
+                                Never
+                            </option>
+
+                            <option value="Former">
+                                Former
+                            </option>
+
+                            <option value="Current">
+                                Current
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ========================= -->
+                <!-- GLUCOSE -->
+                <!-- ========================= -->
+
+                <h5 class="section-title">
+
+                    6. Blood Glucose
+
+                </h5>
+
+
+                <div class="row">
+
+
+                    <!-- Fasting -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Fasting Glucose
+
+                            <span class="text-muted">
+                                (mg/dL)
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="glucose_fasting"
+                            class="form-control"
+                            step="0.1"
+                            min="40"
+                            max="500"
+                            placeholder="Example: 95"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- Postprandial -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            Postprandial Glucose
+
+                            <span class="text-muted">
+                                (mg/dL)
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="glucose_postprandial"
+                            class="form-control"
+                            step="0.1"
+                            min="40"
+                            max="600"
+                            placeholder="Example: 130"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- HbA1c -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+
+                            HbA1c
+
+                            <span class="text-muted">
+                                (%)
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            name="hba1c"
+                            class="form-control"
+                            step="0.1"
+                            min="3"
+                            max="20"
+                            placeholder="Example: 5.5"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ========================= -->
+                <!-- SUBMIT -->
+                <!-- ========================= -->
+
+                <div class="d-grid mt-4">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-lg submit-btn">
+
+                        Predict Diabetes Risk →
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>
